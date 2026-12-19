@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>设计模式与 Android 工程专家 · 知识体系全景地图</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C1310'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%232DD4BF' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23F5B04C'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --bg:#0C1310;
+  --panel:#14201A;
+  --panel2:#1A2820;
+  --line:#27382E;
+  --ink:#E7EDE9;
+  --ink2:#A3B8AB;
+  --ink3:#6E8576;
+  --teal:#2DD4BF;
+  --amber:#F5B04C;
+  --green:#4ADE80;
+  --red:#F87171;
+  --serif:"Noto Serif SC",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.65;font-size:15px;}
+::selection{background:rgba(45,212,191,.28);}
+a{color:var(--teal);text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* 背景等高线网格 */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(circle at 12% 18%, rgba(45,212,191,.05), transparent 42%),
+    radial-gradient(circle at 88% 72%, rgba(245,176,76,.05), transparent 40%),
+    linear-gradient(rgba(39,56,46,.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(39,56,46,.28) 1px, transparent 1px);
+  background-size:auto,auto,44px 44px,44px 44px;}
+
+/* 顶部导航 */
+.topnav{position:sticky;top:0;z-index:50;background:rgba(12,19,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+.topnav-inner{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-weight:700;font-size:15px;color:var(--ink);}
+.brand .dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--teal);}
+.topnav .links{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto;}
+.topnav .links a{color:var(--ink2);font-size:13px;padding:6px 10px;border-radius:6px;}
+.topnav .links a:hover{color:var(--teal);text-decoration:none;background:rgba(45,212,191,.08);}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px;position:relative;z-index:1;}
+
+/* Hero */
+.hero{padding:64px 0 44px;border-bottom:1px solid var(--line);}
+.hero .kicker{font-size:13px;letter-spacing:.22em;color:var(--amber);margin-bottom:14px;}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(30px,5.2vw,54px);line-height:1.18;letter-spacing:.01em;}
+.hero h1 .thin{color:var(--teal);}
+.hero .sub{margin-top:16px;color:var(--ink2);font-size:16px;max-width:760px;}
+.hero .sub b{color:var(--ink);font-weight:500;}
+.quads{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:34px;}
+.quad{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:rgba(20,32,26,.6);}
+.quad .n{font-family:var(--serif);font-size:13px;color:var(--amber);}
+.quad .t{font-weight:500;color:var(--ink);margin-top:3px;font-size:14.5px;}
+.quad .d{color:var(--ink2);font-size:13px;margin-top:4px;}
+
+/* 板块通用 */
+section{position:relative;z-index:1;padding:52px 0 8px;}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;}
+.sec-no{font-family:var(--serif);font-weight:700;color:var(--amber);font-size:17px;white-space:nowrap;}
+.sec-title{font-family:var(--serif);font-weight:700;font-size:24px;color:var(--ink);}
+.sec-desc{color:var(--ink2);font-size:14px;max-width:880px;margin-bottom:22px;border-left:2px solid var(--line);padding-left:14px;}
+
+/* 原则卡片 */
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;}
+.pcard{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:16px;display:flex;flex-direction:column;gap:8px;}
+.pcard .pt{display:flex;align-items:center;gap:8px;}
+.pcard .abbr{font-family:var(--serif);font-weight:700;color:var(--teal);font-size:15px;background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.3);border-radius:6px;padding:1px 8px;}
+.pcard .name{font-weight:700;color:var(--ink);font-size:15px;}
+.pcard .core{color:var(--ink2);font-size:13px;flex:1;}
+.pcard .trap{font-size:12.5px;color:var(--amber);}
+.pcard .trap b{font-weight:500;}
+
+/* 模式区 */
+.filterbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+.fbtn{border:1px solid var(--line);background:transparent;color:var(--ink2);font-family:var(--sans);font-size:13px;padding:6px 14px;border-radius:20px;cursor:pointer;}
+.fbtn.active{color:#07100C;background:var(--teal);border-color:var(--teal);font-weight:500;}
+.patterns{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:10px;}
+.patterns.all29{grid-template-columns:repeat(3,1fr);}
+@media (max-width:900px){.patterns.all29{grid-template-columns:repeat(auto-fill,minmax(268px,1fr));}}
+.pat{border:1px solid var(--line);border-radius:8px;background:var(--panel);overflow:hidden;transition:border-color .15s;}
+.pat:hover{border-color:var(--teal);}
+.pat-head{padding:11px 14px;cursor:pointer;display:flex;align-items:center;gap:9px;user-select:none;}
+.pat-head .catdot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;}
+.pat-head .pn{font-weight:600;color:var(--ink);font-size:14px;flex:1;}
+.pat-head .kf{font-size:11px;color:var(--teal);background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.25);padding:1px 7px;border-radius:12px;white-space:nowrap;}
+.pat-head .chev{color:var(--ink3);font-size:12px;transition:transform .18s;}
+.pat.open .chev{transform:rotate(90deg);}
+.pat-body{display:none;padding:0 14px 13px;font-size:12.5px;color:var(--ink2);border-top:1px dashed var(--line);margin:0 0 0;}
+.pat.open .pat-body{display:block;padding-top:10px;}
+.pat-body .row{margin-bottom:7px;}
+.pat-body .row b{color:var(--teal);font-weight:500;}
+.pat-body .row .warn b{color:var(--amber);}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;margin:10px 0 20px;font-size:13px;}
+table.fixed{table-layout:fixed;}
+th{text-align:left;font-weight:500;color:var(--ink);background:var(--panel2);padding:9px 12px;border:1px solid var(--line);font-size:12.5px;}
+td{padding:9px 12px;border:1px solid var(--line);color:var(--ink2);vertical-align:top;}
+td b,td strong{color:var(--ink);font-weight:500;}
+tr:nth-child(even) td{background:rgba(20,32,26,.45);}
+
+/* 通用小卡 */
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;}
+.mini{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:15px 16px;}
+.mini .mt{font-weight:600;color:var(--ink);font-size:14px;margin-bottom:6px;}
+.mini .mt .tag{font-size:11px;color:var(--amber);font-weight:400;margin-left:6px;}
+.mini p,.mini li{color:var(--ink2);font-size:13px;}
+.mini ul{padding-left:18px;}
+.mini li{margin:3px 0;}
+
+/* 时间轴 */
+.timeline{display:flex;flex-direction:column;}
+.tl-row{display:grid;grid-template-columns:110px 1fr;gap:0;}
+.tl-time{border-right:2px solid var(--teal);position:relative;padding:18px 16px 18px 0;}
+.tl-time .yr{font-family:var(--serif);font-weight:700;color:var(--teal);font-size:16px;}
+.tl-time .nm{color:var(--ink2);font-size:12.5px;margin-top:2px;}
+.tl-time::after{content:"";position:absolute;right:-7px;top:26px;width:12px;height:12px;border-radius:50%;background:var(--teal);border:3px solid var(--bg);}
+.tl-body{border-left:0;padding:14px 0 14px 18px;display:flex;flex-wrap:wrap;gap:8px 20px;}
+.tl-body .b{flex:1;min-width:200px;}
+.tl-body .b .h{font-size:11px;color:var(--amber);font-weight:500;letter-spacing:.08em;}
+.tl-body .b .v{font-size:13px;color:var(--ink2);margin-top:2px;}
+.tl-body .b .v b{color:var(--ink);font-weight:500;}
+
+/* 阶梯 */
+.ladder{display:flex;flex-direction:column;gap:10px;}
+.step{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:8px;background:var(--panel);padding:14px 16px;display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:start;}
+.step .lv{font-family:var(--serif);font-weight:700;color:var(--teal);font-size:20px;}
+.step .lv small{display:block;font-family:var(--sans);font-weight:400;font-size:12px;color:var(--ink3);}
+.step .sd .t{font-weight:600;color:var(--ink);font-size:14.5px;}
+.step .sd .d{color:var(--ink2);font-size:13px;margin-top:3px;}
+
+/* 恒定内核 */
+.cores{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:18px;}
+.core{border:1px dashed rgba(45,212,191,.45);border-radius:8px;padding:16px;background:rgba(45,212,191,.05);}
+.core .ct{font-family:var(--serif);font-weight:700;color:var(--teal);font-size:15px;margin-bottom:6px;}
+.core .cd{color:var(--ink2);font-size:13px;}
+
+/* 锐评块 */
+.hot{border:1px solid rgba(245,176,76,.4);border-left:4px solid var(--amber);border-radius:8px;background:rgba(245,176,76,.06);padding:14px 16px;margin:10px 0;}
+.hot .ht{font-weight:600;color:var(--amber);font-size:13.5px;margin-bottom:4px;}
+.hot p{color:var(--ink2);font-size:13px;}
+
+footer{border-top:1px solid var(--line);margin-top:60px;padding:26px 0 40px;color:var(--ink3);font-size:12.5px;}
+footer .frow{display:flex;flex-wrap:wrap;gap:10px 26px;max-width:1240px;margin:0 auto;padding:0 20px;}
+footer a{color:var(--ink2);}
+
+@media (max-width:720px){
+  .step{grid-template-columns:1fr;gap:6px;}
+  .tl-row{grid-template-columns:86px 1fr;}
+  .hero{padding:44px 0 32px;}
+  section{padding:40px 0 4px;}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><span class="dot"></span>知识体系全景地图</div>
+    <div class="links">
+      <a href="#s01">原则</a><a href="#s02">模式</a><a href="#s05">机制</a><a href="#s06">Framework</a>
+      <a href="#s07">性能</a><a href="#s08">反模式</a><a href="#s09">演进</a><a href="#s10">趋势</a><a href="#s11">成长</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- ===================== HERO ===================== -->
+  <header class="hero">
+    <div class="kicker">设计模式 × ANDROID 工程 · 进阶融合版配套地图</div>
+    <h1>知识体系<span class="thin">全景</span>地图</h1>
+    <p class="sub">覆盖<b>六大原则、23 种模式、语言与工程机制、Android Framework 映射、性能治理、反模式、技术演进、行业趋势与专家成长路线</b>——每个知识点附"隔离的变化 / 运行时成本 / Kotlin 现代形态 / Android 落点"，只看本图即可导航整份总纲。</p>
+    <div class="quads">
+      <div class="quad"><div class="n">Q1</div><div class="t">哪一类变化正在发生？</div><div class="d">创建、算法、状态、接口、协作、数据结构还是运行时边界</div></div>
+      <div class="quad"><div class="n">Q2</div><div class="t">变化隔离在哪一层？</div><div class="d">调用方 / 抽象层 / 实现层 / 组装层</div></div>
+      <div class="quad"><div class="n">Q3</div><div class="t">抽象真的降本了吗？</div><div class="d">是否只增加跳转与调试成本，而无实际收益</div></div>
+      <div class="quad"><div class="n">Q4</div><div class="t">在运行时成立吗？</div><div class="d">主线程 / Binder / 生命周期 / 内存 / 异常 / 取消 / 长尾延迟</div></div>
+    </div>
+  </header>
+
+  <!-- ===================== 01 原则 ===================== -->
+  <section id="s01">
+    <div class="sec-head"><span class="sec-no">01</span><h2 class="sec-title">六大原则 · 工程化解释</h2></div>
+    <p class="sec-desc">原则不是口号，是"按变化原因拆分、把高概率变化留在扩展点、用契约定义可替换性"的可执行判断。每张卡给出核心解释与最常见的误用警示。</p>
+    <div class="principles">
+      <div class="pcard"><div class="pt"><span class="abbr">SRP</span><span class="name">单一职责</span></div><div class="core">按"一类主要变化原因"拆职责，而不是按方法数量拆。业务规则、存储、网络、线程、UI 生命周期各是一条独立变化轴。</div><div class="trap"><b>误用</b>：为每个 getter/wrapper 建类，制造"形式上的 SRP"。</div></div>
+      <div class="pcard"><div class="pt"><span class="abbr">OCP</span><span class="name">开闭原则</span></div><div class="core">让稳定抽象少改、新增实现成为主要扩展路径。抽象层必须稳定，扩展实现不得偷偷扩大公共契约。</div><div class="trap"><b>误用</b>：为假想需求把每个分支插件化——扩展点本身有注册/配置/版本/回退成本。</div></div>
+      <div class="pcard"><div class="pt"><span class="abbr">LSP</span><span class="name">里氏替换</span></div><div class="core">替换的是契约，不是类名：输入、输出、线程、时序、幂等、回调次数、异常类型、资源所有权全部属于契约。</div><div class="trap"><b>误用</b>：把主线程回调悄悄切到后台线程——签名没变，契约已破。</div></div>
+      <div class="pcard"><div class="pt"><span class="abbr">DIP</span><span class="name">依赖倒置</span></div><div class="core">高层策略与低层实现都依赖抽象，依赖方向指向业务边界。构造器注入使依赖完整且不可变。</div><div class="trap"><b>误用</b>：把 DI 当成 DIP——真正的关键是抽象的拥有者和依赖方向。</div></div>
+      <div class="pcard"><div class="pt"><span class="abbr">ISP</span><span class="name">接口隔离</span></div><div class="core">接口是对客户端的承诺，按客户端角色与用例隔离；大接口增加方法会波及无关模块。</div><div class="trap"><b>误用</b>：万能接口——遗留大接口用 Adapter 对外暴露窄端口。</div></div>
+      <div class="pcard"><div class="pt"><span class="abbr">LoD</span><span class="name">迪米特法则</span></div><div class="core">减少知识耦合，不是减少所有调用。把流程与不变量收回拥有它们的对象，只暴露业务语义命令。</div><div class="trap"><b>误用</b>：制造只做转发的对象——不拥有状态、不封装不变量，就是纯间接层。</div></div>
+      <div class="pcard"><div class="pt"><span class="abbr">CR</span><span class="name">合成复用</span></div><div class="core">默认选择组合：继承同时共享实现/状态/扩展点，父类修改向子类传播；组合让依赖可替换、可测试。</div><div class="trap"><b>边界</b>：稳定的 is-a 且子类完整满足父类契约时，继承仍合理。</div></div>
+    </div>
+  </section>
+
+  <!-- ===================== 02-04 模式 ===================== -->
+  <section id="s02">
+    <div class="sec-head"><span class="sec-no">02–04</span><h2 class="sec-title">23 种模式 · 变化模型全景</h2></div>
+    <p class="sec-desc">每个模式卡 = 名称 + 分类 + Kotlin 现代形态。点击展开：它隔离的变化、Android/JDK 落点、运行时风险。右上角可筛选创建型 / 结构型 / 行为型。</p>
+    <div class="filterbar" id="filterbar">
+      <button class="fbtn active" data-f="all">全部 23</button>
+      <button class="fbtn" data-f="创建型">创建型 4</button>
+      <button class="fbtn" data-f="结构型">结构型 7</button>
+      <button class="fbtn" data-f="行为型">行为型 11</button>
+      <button class="fbtn" data-f="机制">语言与工程机制 6</button>
+    </div>
+    <div class="patterns" id="patterns"><!-- JS 渲染 --></div>
+  </section>
+
+  <!-- ===================== 05 语言与工程机制 ===================== -->
+  <section id="s05">
+    <div class="sec-head"><span class="sec-no">05</span><h2 class="sec-title">语言与工程机制</h2></div>
+    <p class="sec-desc">AOP / IoC / DI / SPI / 泛型 / UML——这些不是模式，却是模式在工程中的"载体与武器"。</p>
+    <div class="minis">
+      <div class="mini"><div class="mt">AOP 横切 <span class="tag">日志/埋点/事务/权限/耗时</span></div>
+        <p>解决"功能横向散落且与业务耦合"。工程风险：切点过宽、代理过深、反射成本、栈不直观、事务/线程上下文丢失。必须有命名、开关、采样、耗时预算与故障回退。</p></div>
+      <div class="mini"><div class="mt">IoC / DI / Service Locator <span class="tag">控制权转移</span></div>
+        <p>DI 依赖显式、易测试；Service Locator 组装集中但隐藏依赖。构造器注入适合必需依赖；可选依赖要显式表达默认值与缺失行为。</p></div>
+      <div class="mini"><div class="mt">SPI <span class="tag">稳定契约 + 运行时发现</span></div>
+        <p>调用方定义扩展契约、实现方提供实现、运行时装配。需设计优先级、冲突、类加载器隔离、版本兼容、回退。只有一个实现时，普通 DI 更简单。</p></div>
+      <div class="mini"><div class="mt">泛型与变型 <span class="tag">PECS / 擦除 / reified</span></div>
+        <p>Java 泛型不变：PECS（Producer Extends, Consumer Super）。擦除后不能 new T()/T.class；Kotlin out/in 是声明点变型，reified 只在内联处恢复类型信息，不改变擦除事实。</p></div>
+      <div class="mini"><div class="mt">UML 关系 <span class="tag">所有权判定</span></div>
+        <p>泛化/实现/关联/聚合/组合/依赖六种关系的评审重点不同；聚合与组合不看语法，看创建方、销毁方与所有权。时序图必须画线程、回调、异常与取消路径。</p></div>
+      <div class="mini"><div class="mt">类型擦除的工程后果 <span class="tag">面试高频</span></div>
+        <p>不能可靠检查 List&lt;String&gt; 的运行时元素类型；原始类型与 unchecked cast 把错误推迟到运行期。公共 API 类型边界是源码兼容契约，改上界/变型会破坏调用方。</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== 06 Framework 映射 ===================== -->
+  <section id="s06">
+    <div class="sec-head"><span class="sec-no">06</span><h2 class="sec-title">Android Framework 映射 · 模式服从运行时</h2></div>
+    <p class="sec-desc">Binder 是 Proxy/Stub 的跨进程协议；View 绘制是模板方法；Adapter 是列表适配协议。模式名称相同，契约、故障模型与性能完全不同——以下链路图是面试必画图。</p>
+
+    <div class="minis">
+      <div class="mini" style="grid-column:span 2;"><div class="mt">Binder 跨进程链路 <span class="tag">Proxy + Stub + 模板式分发</span></div>
+        <svg viewBox="0 0 900 190" style="width:100%;height:auto;margin-top:6px;" role="img" aria-label="Binder 调用链路示意">
+          <g font-family="Noto Sans SC,sans-serif" font-size="12.5" fill="#A3B8AB">
+            <rect x="20" y="20" width="300" height="150" rx="8" fill="#1A2820" stroke="#27382E"/>
+            <text x="40" y="46" fill="#E7EDE9" font-weight="600">Client 进程</text>
+            <text x="40" y="72">IInterface / Proxy</text>
+            <text x="40" y="96">Parcel + transact()</text>
+            <text x="40" y="120">transaction code 映射</text>
+            <text x="40" y="144" fill="#2DD4BF">同步调用阻塞调用线程</text>
+            <rect x="580" y="20" width="300" height="150" rx="8" fill="#1A2820" stroke="#27382E"/>
+            <text x="600" y="46" fill="#E7EDE9" font-weight="600">Server 进程</text>
+            <text x="600" y="72">Stub / onTransact()</text>
+            <text x="600" y="96">Parcel 解码分发</text>
+            <text x="600" y="120">Service 实现</text>
+            <text x="600" y="144" fill="#2DD4BF">运行在 Binder 线程池</text>
+            <rect x="360" y="62" width="180" height="46" rx="8" fill="#14201A" stroke="#F5B04C"/>
+            <text x="450" y="81" text-anchor="middle" fill="#F5B04C">Binder Driver</text>
+            <text x="450" y="99" text-anchor="middle" fill="#6E8576" font-size="11">mmap 一次拷贝</text>
+            <path d="M320 85 L358 85" stroke="#2DD4BF" stroke-width="1.5" marker-end="url(#arr)"/>
+            <path d="M540 85 L578 85" stroke="#2DD4BF" stroke-width="1.5" marker-end="url(#arr)"/>
+            <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2DD4BF"/></marker></defs>
+          </g>
+        </svg>
+        <p style="margin-top:6px;">要点：事务大小有限制（大图改用 fd/共享内存）；服务端入口在 Binder 线程池，串行需显式切 executor；RemoteException、进程死亡、oneway 语义都是协议的一部分。</p></div>
+      <div class="mini" style="grid-column:span 2;"><div class="mt">View 绘制链路 <span class="tag">Composite + Template Method + 通知</span></div>
+        <svg viewBox="0 0 900 150" style="width:100%;height:auto;margin-top:6px;" role="img" aria-label="View 绘制链路示意">
+          <g font-family="Noto Sans SC,sans-serif" font-size="12" fill="#A3B8AB">
+            <rect x="20" y="20" width="180" height="110" rx="8" fill="#1A2820" stroke="#27382E"/>
+            <text x="36" y="46" fill="#E7EDE9" font-weight="600">状态变化</text>
+            <text x="36" y="66">post / invalidate()</text>
+            <text x="36" y="86">请求下一帧重绘</text>
+            <rect x="260" y="20" width="190" height="110" rx="8" fill="#1A2820" stroke="#27382E"/>
+            <text x="276" y="46" fill="#E7EDE9" font-weight="600">Choreographer</text>
+            <text x="276" y="66">vsync 回调</text>
+            <text x="276" y="86" fill="#F5B04C">错过 vsync = jank</text>
+            <rect x="510" y="20" width="190" height="110" rx="8" fill="#1A2820" stroke="#27382E"/>
+            <text x="526" y="46" fill="#E7EDE9" font-weight="600">performTraversals</text>
+            <text x="526" y="66">measure→layout→draw</text>
+            <text x="526" y="86">onDraw() 钩子</text>
+            <rect x="760" y="20" width="120" height="110" rx="8" fill="#1A2820" stroke="#27382E"/>
+            <text x="776" y="46" fill="#E7EDE9" font-weight="600">合成</text>
+            <text x="776" y="66">RenderThread</text>
+            <text x="776" y="86">SurfaceFlinger</text>
+            <path d="M200 75 L258 75" stroke="#2DD4BF" stroke-width="1.5" marker-end="url(#arr)"/>
+            <path d="M450 75 L508 75" stroke="#2DD4BF" stroke-width="1.5" marker-end="url(#arr)"/>
+            <path d="M700 75 L758 75" stroke="#2DD4BF" stroke-width="1.5" marker-end="url(#arr)"/>
+          </g>
+        </svg>
+        <p style="margin-top:6px;">卡顿拆分为：主线程 CPU / 锁等待 / 同步 Binder / IO / GC / 布局深度 / 过度绘制 / RenderThread / 合成。跨线程绘制只用 postInvalidate() 会掩盖数据竞争。</p></div>
+      <div class="mini"><div class="mt">线程与进程模型 <span class="tag">三池一线程</span></div>
+        <ul><li>Main Looper：组件生命周期、UI 事件</li><li>Binder 线程池：远程入口</li><li>自建线程池/协程：后台任务</li><li>RenderThread：部分渲染</li></ul>
+        <p>线程设计要显式定义：dispatcher、队列容量、拒绝策略、取消、超时、线程亲和性、锁顺序。</p></div>
+      <div class="mini"><div class="mt">RecyclerView Adapter <span class="tag">Adapter + 复用</span></div>
+        <p>create / bind / recycle 分离；Diff、稳定 ID、payload、预取降低重复工作。绑定必须覆盖全部可变 UI 状态，不能依赖上一个 holder 残留。评估看创建数、绑定耗时、帧时间与滚动长尾，不看平均 FPS。</p></div>
+    </div>
+
+    <table class="fixed" style="margin-top:16px;">
+      <colgroup><col style="width:22%"><col style="width:30%"><col style="width:22%"><col style="width:26%"></colgroup>
+      <thead><tr><th>Android 机制</th><th>模式组合</th><th>Kotlin/新形态</th><th>重点风险</th></tr></thead>
+      <tbody>
+        <tr><td>AIDL 生成代码</td><td>Proxy + Adapter + Template</td><td>interface + coroutine binder</td><td>Parcel、线程池、死亡、版本</td></tr>
+        <tr><td>View/ViewGroup 树</td><td>Composite + Template</td><td>Compose 组合函数 + slot table</td><td>重组范围、递归成本</td></tr>
+        <tr><td>LiveData / Flow</td><td>Observer</td><td>StateFlow / SharedFlow</td><td>生命周期、背压、粘性、线程</td></tr>
+        <tr><td>OkHttp Interceptor</td><td>Chain + Decorator</td><td>显式 Pipeline</td><td>顺序、超时、异常、重复拦截</td></tr>
+        <tr><td>Repository / DataSource</td><td>Facade + DIP</td><td>Cache-Aside / Refresh-Ahead</td><td>缓存一致性、错误映射</td></tr>
+        <tr><td>路由 / 导航</td><td>Command + Factory</td><td>Navigation Compose 类型安全</td><td>参数契约、回退栈、恢复</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===================== 07 性能与可观测性 ===================== -->
+  <section id="s07">
+    <div class="sec-head"><span class="sec-no">07</span><h2 class="sec-title">性能 · 可观测性 · 故障治理</h2></div>
+    <p class="sec-desc">设计模式增加的不仅是类数量，还有分配、调用深度、线程切换、序列化、锁竞争与缓存持有。每层抽象都要回答：成本在哪、如何观测、失败如何回退。</p>
+    <div class="minis">
+      <div class="mini"><div class="mt">端侧指标 <span class="tag">五类信号</span></div>
+        <ul><li>主线程：帧耗时、missed frame、GC、锁等待</li><li>Binder：次数、payload、排队、死亡重连</li><li>线程池：活跃线程、队列长度、拒绝数</li><li>观察者：订阅数、通知耗时、泄漏</li><li>缓存/享元：命中率、淘汰、内存峰值</li></ul></div>
+      <div class="mini"><div class="mt">长尾而非平均值 <span class="tag">P50/P95/P99</span></div>
+        <p>按版本、设备、场景、进程、线程记录分位数。平均值掩盖低端设备、冷启动、Binder 堵塞、GC、队列堆积。模式引入前后做同场景对比：CPU、内存、功耗、尾延迟。</p></div>
+      <div class="mini"><div class="mt">治理闭环 <span class="tag">端到端</span></div>
+        <p>端侧采集 → 本地采样/批处理 → 上报队列 → 服务端解析索引 → 回归测试 + 发布门禁。只在端侧打印耗时不是可观测性，是日志。</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== 08 反模式 ===================== -->
+  <section id="s08">
+    <div class="sec-head"><span class="sec-no">08</span><h2 class="sec-title">常见反模式 · 替代策略</h2></div>
+    <p class="sec-desc">反模式与模式一体两面：知道"什么时候不引入"才是专家标志。12 条高频反模式与其替代策略。</p>
+    <table class="fixed">
+      <colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup>
+      <thead><tr><th>反模式</th><th>真实问题</th><th>替代策略</th></tr></thead>
+      <tbody>
+        <tr><td>为模式而模式</td><td>间接层增加但变化未隔离</td><td>先写变化轴与删除标准</td></tr>
+        <tr><td>God Manager / Facade</td><td>所有规则集中、无法替换</td><td>按用例与所有权拆分</td></tr>
+        <tr><td>万能接口</td><td>无关客户端被迫依赖</td><td>ISP + Adapter 窄端口</td></tr>
+        <tr><td>深层继承</td><td>父类改动广泛传播</td><td>组合 + Strategy / Decorator</td></tr>
+        <tr><td>隐式全局单例</td><td>依赖、生命周期、测试不可控</td><td>构造器注入、作用域对象</td></tr>
+        <tr><td>无边界事件总线</td><td>发送方不知接收方，调试背压失控</td><td>类型化事件、窄订阅、生命周期取消</td></tr>
+        <tr><td>观察者同步广播</td><td>一个观察者阻塞全部调用方</td><td>快照、调度器、异常隔离、超时</td></tr>
+        <tr><td>装饰器无限套娃</td><td>栈深、顺序和错误难追踪</td><td>命名 Pipeline、链路 trace</td></tr>
+        <tr><td>线程池无限队列</td><td>内存增长和尾延迟恶化</td><td>有界队列、拒绝/降级、取消</td></tr>
+        <tr><td>Binder 传大对象</td><td>事务失败、主线程卡顿</td><td>文件描述符、共享内存、分页</td></tr>
+        <tr><td>Adapter 状态不完整绑定</td><td>滚动时出现脏 UI</td><td>绑定所有可变字段、Diff/payload</td></tr>
+        <tr><td>while(true) 游戏循环</td><td>退出后仍运行、功耗和泄漏</td><td>Surface 生命周期 + 可取消循环</td></tr>
+      </tbody>
+    </table>
+    <div class="hot"><div class="ht">锐评 · Patternitis（模式炎症）</div>
+      <p>学会一个模式就往所有问题上套：一个按钮要读 5 个文件才能理解，三五行代码硬封装出三层抽象。过度设计的真实成本 = 编写时间 + 未来删除/重构时间 + 认知负担 + 未使用代码路径的 bug 表面积 + 迭代速度下降。"一句话讲不清这个抽象为什么存在，你就不需要它"。</p></div>
+  </section>
+
+  <!-- ===================== 09 演进方向 ===================== -->
+  <section id="s09">
+    <div class="sec-head"><span class="sec-no">09</span><h2 class="sec-title">技术演进方向 · 四个时代</h2></div>
+    <p class="sec-desc">模式不是被淘汰，是沉淀：语言特性接走了"结构样板"，框架接走了"组装能力"，模式本身缩回"决策与契约"。</p>
+
+    <div class="timeline">
+      <div class="tl-row"><div class="tl-time"><div class="yr">1990s</div><div class="nm">面向对象时代</div></div>
+        <div class="tl-body">
+          <div class="b"><div class="h">载体</div><div class="v">C++ / Smalltalk 类与继承</div></div>
+          <div class="b"><div class="h">解决问题</div><div class="v">过程式复用难、变化无法隔离</div></div>
+          <div class="b"><div class="h">模式形态</div><div class="v"><b>手写类图：GOF 23（1994）</b></div></div>
+        </div></div>
+      <div class="tl-row"><div class="tl-time"><div class="yr">2000s–2010s</div><div class="nm">企业框架时代</div></div>
+        <div class="tl-body">
+          <div class="b"><div class="h">载体</div><div class="v">Java EE / Spring 容器</div></div>
+          <div class="b"><div class="h">解决问题</div><div class="v">框架级组装、横切关注点</div></div>
+          <div class="b"><div class="h">模式形态</div><div class="v"><b>下沉为框架能力：IoC/DI、AOP、模板方法</b></div></div>
+        </div></div>
+      <div class="tl-row"><div class="tl-time"><div class="yr">2010s–</div><div class="nm">语言特性时代</div></div>
+        <div class="tl-body">
+          <div class="b"><div class="h">载体</div><div class="v">Kotlin / Swift / TS：lambda、泛型、代数数据类型</div></div>
+          <div class="b"><div class="h">解决问题</div><div class="v">消灭"结构样板"（类数量）</div></div>
+          <div class="b"><div class="h">模式形态</div><div class="v"><b>object→单例｜命名参数→Builder｜函数类型→Strategy｜sealed+when→Visitor｜by→Proxy</b></div></div>
+        </div></div>
+      <div class="tl-row"><div class="tl-time"><div class="yr">2015s–</div><div class="nm">声明式/响应式</div></div>
+        <div class="tl-body">
+          <div class="b"><div class="h">载体</div><div class="v">React / Compose / SwiftUI + 状态管理</div></div>
+          <div class="b"><div class="h">解决问题</div><div class="v">从"类协作"转向"数据流与状态变换"</div></div>
+          <div class="b"><div class="h">模式形态</div><div class="v"><b>单向数据流 UDF、Reducer、Flow/协程原语</b></div></div>
+        </div></div>
+    </div>
+
+    <h3 style="font-family:var(--serif);font-weight:700;font-size:19px;margin:34px 0 4px;color:var(--ink);">Kotlin 替代速查 · GOF → 现代形态</h3>
+    <p class="sec-desc" style="margin-bottom:10px;">语言消灭的是"类数量与结构样板"，不消灭"决策、契约与运行时成本"——这正是模式=变化隔离的现代形态。</p>
+    <table class="fixed">
+      <colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup>
+      <thead><tr><th>GOF 模式</th><th>Kotlin / 现代替代</th><th>仍保留的本质（决策/契约/成本）</th></tr></thead>
+      <tbody>
+        <tr><td>Singleton</td><td>object（字节码即静态初始化）；DI 作用域</td><td>唯一性的边界：进程/会话/设备级；生命周期与清理</td></tr>
+        <tr><td>Builder</td><td>命名参数 + 默认值 + require/init 校验</td><td>非法状态前置拦截、不可变结果、跨字段校验</td></tr>
+        <tr><td>Factory</td><td>伴生对象 invoke、lazy、DI Provider</td><td>创建决策隔离点；创建成本与缓存策略</td></tr>
+        <tr><td>Strategy / Command</td><td>函数类型 (T)-&gt;R、高阶函数、invoke 约定</td><td>算法可替换、请求可排队/重试/撤销的治理语义</td></tr>
+        <tr><td>Observer</td><td>Flow / StateFlow / SharedFlow、snapshot state</td><td>一对多通知、生命周期绑定、背压与合并</td></tr>
+        <tr><td>Visitor</td><td>sealed class + when 穷尽匹配</td><td>类型稳定的穷尽分派——且更安全（编译器强制）</td></tr>
+        <tr><td>Template Method</td><td>组合 + 高阶函数 + Modifier 节点链</td><td>稳定流程骨架 + 可变步骤的边界</td></tr>
+        <tr><td>Decorator</td><td>函数组合、Flow 操作符、Modifier 链、拦截器</td><td>运行时叠加能力与顺序契约</td></tr>
+        <tr><td>Iterator</td><td>Sequence / Flow 惰性流、协程生成器</td><td>惰性求值、资源关闭、并发修改防护</td></tr>
+        <tr><td>Proxy</td><td>by 委托（类委托、属性委托 lazy/observable）</td><td>访问控制边界：延迟加载、缓存、线程切换</td></tr>
+        <tr><td>State</td><td>sealed class + 纯函数 reducer + StateFlow</td><td>状态驱动行为、非法迁移防护</td></tr>
+        <tr><td>Prototype</td><td>data class copy()</td><td>深浅复制语义——浅拷贝共享可变子对象仍是陷阱</td></tr>
+        <tr><td>Interpreter</td><td>DSL：infix / invoke / lambda receiver</td><td>语法增长后必须转 AST，否则仍是条件树</td></tr>
+        <tr><td>Adapter / Facade</td><td>扩展函数（静态适配层，不改类不持有）</td><td>接口转换边界；错误与协议转换仍要显式做</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-family:var(--serif);font-weight:700;font-size:19px;margin:34px 0 4px;color:var(--ink);">架构演进主线 · MVC → MVI/UDF</h3>
+    <p class="sec-desc" style="margin-bottom:10px;">变化轴从"视图更新逻辑"走向"状态来源单一（SSOT）+ 单向数据流"；UDF 三角 = Intent（事件上抛）→ Reducer（纯函数）→ State（不可变快照）→ View。</p>
+    <div class="minis">
+      <div class="mini"><div class="mt">MVC → MVP → MVVM</div>
+        <ul><li>MVC：Controller 变 God Object、View 直接改 Model</li><li>MVP：View 接口化可 mock，Presenter 膨胀</li><li>MVVM：数据绑定自动更新，状态来源分散、双向流隐式</li></ul></div>
+      <div class="mini"><div class="mt">MVI / UDF 的价值</div>
+        <ul><li>状态不会"双向漂移"，流向可预测</li><li>纯函数 Reducer 无需 mock 即可单测</li><li>时间旅行调试（Redux 思路）</li><li>状态可序列化，便于恢复与上报</li></ul></div>
+      <div class="mini"><div class="mt">Repository 缓存策略</div>
+        <ul><li>Cache-Aside：先缓存后源，命中即返回</li><li>Refresh-Ahead：预取刷新</li><li>Write-Through / Write-Behind：写路径策略</li><li>一致性：TTL、版本号、事件失效、stale-while-revalidate</li></ul></div>
+      <div class="mini"><div class="mt">官方分层（Jetpack 架构指南）</div>
+        <ul><li>UI Layer：Compose + ViewModel + StateFlow</li><li>Domain Layer：UseCase（可选）</li><li>Data Layer：Repository + DataSource</li><li>依赖方向单向向内（Clean Architecture 依赖规则）</li></ul></div>
+    </div>
+    <div class="hot"><div class="ht">锐评 · 别为小页面硬上 MVI</div>
+      <p>MVVM 到 MVI 不是"更高级"，是"状态复杂度上升后对可预测性的需求升级"。一个只有两三个 boolean 的页面硬套 Intent+Reducer+State 三件套，就是移动端版的 Patternitis。</p></div>
+
+    <div class="cores">
+      <div class="core"><div class="ct">① 变化轴识别</div><div class="cd">载体在变（类→函数→数据流→状态），"隔离哪类变化"永远不变。</div></div>
+      <div class="core"><div class="ct">② 契约与所有权</div><div class="cd">接口承诺、依赖方向、生命周期归属，任何范式下都要显式定义。</div></div>
+      <div class="core"><div class="ct">③ 运行时成本意识</div><div class="cd">每加一层抽象：分配、线程、序列化、背压、失败恢复各付什么代价。</div></div>
+    </div>
+  </section>
+
+  <!-- ===================== 10 行业趋势 ===================== -->
+  <section id="s10">
+    <div class="sec-head"><span class="sec-no">10</span><h2 class="sec-title">行业趋势 · 锐评</h2></div>
+    <p class="sec-desc">对准未来 3–5 年的判断：大前端融合、AI 编程、客户端能力重心转移——以及三条个人行动线。</p>
+    <div class="minis">
+      <div class="mini"><div class="mt">大前端融合 <span class="tag">KMP / CMP</span></div>
+        <ul><li>Compose Multiplatform for iOS 于 2025 年达 Stable；约 80% 的 KMP 用户使用 Compose Multiplatform</li><li>CMP 在 iOS 经 Skia 渲染（非 UIKit）：像素一致，但滚动物理/文本选择/阴影有原生差异</li><li>工程链成本：双构建系统、iOS 需 Mac runner、特定能力仍需原生包装</li></ul>
+        <p style="margin-top:4px;"><b>判断</b>：共享业务逻辑（KMP）比共享 UI（CMP）风险低；UI 层多数团队仍倾向原生保体验。</p></div>
+      <div class="mini"><div class="mt">AI 编程时代 <span class="tag">模式知识升值还是贬值</span></div>
+        <ul><li>贬值：一切结构样板——Builder 样板、工厂样板、DTO 转换，AI 生成碾压人类</li><li>升值：判断——边界画在哪、模式在该运行时付出什么成本、哪个抽象不该存在</li><li>八股背得越好，越容易被替代；权衡判断越好，越不可替代</li></ul>
+        <p style="margin-top:4px;"><b>定位</b>：模式在 AI 时代的真实身份是"决策词汇表 + 评审框架"，不是代码生成器。</p></div>
+      <div class="mini"><div class="mt">能力重心转移 <span class="tag">存量市场</span></div>
+        <ul><li>从"会写页面"→ 启动达标、卡顿长尾治理、稳定性第一优先级</li><li>从"平均 FPS"→ P50/P95/P99 × 版本/设备/场景分位治理</li><li>从"本地功能"→ 端云协同、端侧智能；从"应用层"→ 系统级认知（GPU/调度/功耗）</li></ul></div>
+      <div class="mini"><div class="mt">三条行动线</div>
+        <ul><li>向上打运行时：Binder、渲染、内存、启动、ANR——各时代不变</li><li>向外打判断：架构权衡、错误模型、可观测性、回滚策略</li><li>横向打融合：KMP 业务共享、端云协同、性能工程</li></ul></div>
+    </div>
+    <div class="hot"><div class="ht">锐评 · 框架租客与平台业主</div>
+      <p>跨平台的历史是"每五年一轮轮回"（WebView → RN/Flutter → KMP），没有终局。客户端工程师的护城河从来不是某个 UI 框架（五年一换），而是平台运行时认知——进程、线程、渲染、内存、IPC、生命周期——这部分知识在任何跨端方案下都成立。押注单一框架的人是"框架的租客"，掌握运行时的人是"平台的业主"。</p></div>
+  </section>
+
+  <!-- ===================== 11 专家成长 ===================== -->
+  <section id="s11">
+    <div class="sec-head"><span class="sec-no">11</span><h2 class="sec-title">进阶学习路线 · 资深 → 技术专家</h2></div>
+    <p class="sec-desc">专家不是职位名称，是可验证的能力事实。五层能力阶梯 + 必啃机制 + 必读源码清单。</p>
+
+    <div class="ladder">
+      <div class="step"><div class="lv">L1<small>实现者</small></div><div class="sd"><div class="t">用框架/库完成功能</div><div class="d">能交付、能修 bug。分水岭：开始为变化设计而非为功能编码。</div></div></div>
+      <div class="step"><div class="lv">L2<small>设计者</small></div><div class="sd"><div class="t">识别变化轴、画边界、写契约</div><div class="d">重构改动文件数显著下降；评审能指出"这个抽象该不该存在"。</div></div></div>
+      <div class="step"><div class="lv">L3<small>运行时治理者</small></div><div class="sd"><div class="t">线程/内存/渲染/启动/ANR 机制 + 线上治理</div><div class="d">能定位线上 P99 问题根因，不止于表象。分水岭：用运行时机制解释设计选择。</div></div></div>
+      <div class="step"><div class="lv">L4<small>边界设计者</small></div><div class="sd"><div class="t">模块 API、SPI/插件、版本兼容、数据契约</div><div class="d">能定义并维护稳定公共边界；能解释删除模式的理由。</div></div></div>
+      <div class="step"><div class="lv">L5<small>影响力者</small></div><div class="sd"><div class="t">方法论文档、影响团队架构方向</div><div class="d">"别人遇到难题会来找你"成为事实；影响力来自解决别人解决不了的问题。</div></div></div>
+    </div>
+
+    <h3 style="font-family:var(--serif);font-weight:700;font-size:19px;margin:34px 0 4px;color:var(--ink);">必啃机制 · 运行时深水区</h3>
+    <div class="minis" style="margin-top:12px;">
+      <div class="mini"><div class="mt">并发与协程</div>
+        <ul><li>JMM：happens-before、volatile（可见性非原子性）、CAS/AQS、ThreadLocal 泄漏</li><li>suspend = 状态机 + Continuation；取消是协作式；SupervisorJob 隔离失败</li><li>Flow 冷热流；buffer/conflate/collectLatest 背压；StateFlow vs SharedFlow vs LiveData 语义</li></ul></div>
+      <div class="mini"><div class="mt">Binder 机制级</div>
+        <ul><li>一次拷贝：mmap 映射，Client 用户态→内核→Server 映射区直接读</li><li>线程池：binder_1 主线程不退出；普通线程驱动按需创建，默认上限 15</li><li>oneway 改变返回语义与调度，不是隐藏耗时的开关</li></ul></div>
+      <div class="mini"><div class="mt">渲染 / 内存 / 启动 / ANR</div>
+        <ul><li>Choreographer 回调链 input→animation→traversal→commit；jank = 错过 vsync</li><li>Bitmap 三原则：减少/重用/回收；inBitmap 版本规则；Hardware Bitmap（API 26+）像素在 GPU</li><li>Baseline Profile：首启提速约 30%，PGO 落地</li><li>ANR：Input 5s、前台广播 10s；WatchDog / Looper 日志监控（Matrix 方案）</li></ul></div>
+      <div class="mini"><div class="mt">启动与 ART</div>
+        <ul><li>ContentProvider.onCreate 早于 Application.onCreate——启动器利用该时序并行初始化</li><li>ART：AOT/JIT/解释混合（Android 7+），dex2oat、Profile-Guided AOT</li><li>类加载：PathClassLoader/DexClassLoader、双亲委派、Tinker 热修复原理</li></ul></div>
+    </div>
+
+    <h3 style="font-family:var(--serif);font-weight:700;font-size:19px;margin:34px 0 4px;color:var(--ink);">必啃源码清单</h3>
+    <table class="fixed" style="margin-top:12px;">
+      <colgroup><col style="width:22%"><col style="width:52%"><col style="width:26%"></colgroup>
+      <thead><tr><th>主题</th><th>必读源码 / 机制</th><th>掌握后能力</th></tr></thead>
+      <tbody>
+        <tr><td>启动链路</td><td>Zygote → SystemServer → AMS/ATMS → Activity 启动</td><td>回答"App 怎么起来"全链路</td></tr>
+        <tr><td>消息机制</td><td>Handler / Looper / MessageQueue（epoll/eventfd、同步屏障、IdleHandler）</td><td>卡顿与 ANR 的第一性原理</td></tr>
+        <tr><td>绘制</td><td>ViewRootImpl.performTraversals、Choreographer、measure/layout/draw</td><td>定位布局/绘制耗时</td></tr>
+        <tr><td>事件分发</td><td>InputDispatcher → ViewRootImpl → DecorView → ViewGroup</td><td>触摸链路与 Input 超时</td></tr>
+        <tr><td>IPC</td><td>Binder 驱动、mmap、Parcel、AIDL 生成代码</td><td>一次拷贝、线程池、事务限制</td></tr>
+        <tr><td>生命周期</td><td>Activity/Fragment 状态机、ViewModel 原理</td><td>无泄漏、可恢复的组件</td></tr>
+        <tr><td>官方库</td><td>Retrofit（动态代理）、OkHttp（拦截器链）、Glide（BitmapPool）、Room（APT）、Hilt（注入图）、kotlinx.coroutines（调度器）</td><td>把"用库"升级为"懂库的设计"</td></tr>
+      </tbody>
+    </table>
+
+    <div class="hot"><div class="ht">源码阅读五步法</div>
+      <p>① 选点：结合工作场景挑真实用到的机制，不脱离项目盲啃；② 双视角：自顶向下（用户调用链）+ 自底向上（机制层）反复横跳；③ 验证：断点/日志验证假设，对照 AOSP tag 与 commit 历史理解"为什么这样设计"；④ 记录：画时序图、费曼式总结（讲不清 = 没懂）；⑤ 输出：技术文章、内部分享、评审应用——把"读过的源码"变成"评审时的证据"。</p></div>
+  </section>
+
+</div><!-- /wrap -->
+
+<footer>
+  <div class="frow">
+    <span>本图对应《设计模式与 Android 工程专家总纲·进阶融合版.md》（第十六章）</span>
+    <span>内容依据：原目录全部素材（md/simp/xmind/UML）+ juejin.cn 等公开资料补充</span>
+    <span>用于面试复习与学习导航 · 交互：点击模式卡展开详情</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var D = [
+    {n:"Simple / Factory Method / Abstract Factory",c:"创建型",kf:"伴生对象 invoke / DI Provider",ch:"隔离创建决策与产品族匹配",ap:"OkHttp Call.Factory、Retrofit 转换工厂、平台产品族",rk:"产品少、变化低时整套工厂是过度设计；创建决策之外的分支不要塞进工厂"},
+    {n:"Builder",c:"创建型",kf:"命名参数 + 默认值 + require/init",ch:"参数组合约束与非法状态（build() 前拦截）",ap:"OkHttp Request.Builder、通知渠道 Builder",rk:"可选参数少时冗余；结果对象要复制可变集合，防 Builder 后续修改影响 Product"},
+    {n:"Singleton",c:"创建型",kf:"object / DI 作用域",ch:"唯一性的边界（进程/会话/设备级）",ap:"全局配置、线程池、缓存持有者",rk:"隐藏依赖与全局可变状态；多进程各有静态单例；必须有关闭/淘汰/观测策略"},
+    {n:"Prototype",c:"创建型",kf:"data class copy()",ch:"复制语义（深浅）",ap:"模板配置、AST 节点、批量构建数据",rk:"浅拷贝共享可变子对象；Context/线程/锁/句柄不应通过复制传播"},
+    {n:"Adapter",c:"结构型",kf:"扩展函数（静态适配层）",ch:"接口不兼容（协议转换）",ap:"RecyclerView.Adapter、旧 API 兼容层",rk:"只做字段/错误/协议转换，不吞业务错误、不承担用例编排"},
+    {n:"Facade",c:"结构型",kf:"组合 + 窄入口",ch:"多子系统调用顺序与耦合",ap:"Repository、业务门面",rk:"坏 Facade 吞错并膨胀成万能 Manager"},
+    {n:"Bridge",c:"结构型",kf:"接口 + 组合",ch:"两个独立变化轴（避免 n×m 子类）",ap:"抽象层与平台实现双维扩展",rk:"只有一个维度变化时是过度设计"},
+    {n:"Decorator",c:"结构型",kf:"函数组合 / Flow 操作符 / Modifier",ch:"运行时动态叠加职责",ap:"OkHttp 拦截器、Java IO FilterInputStream",rk:"必须定义顺序/异常/超时/重复安装；链过长增加栈深与每次调用成本"},
+    {n:"Proxy",c:"结构型",kf:"by 委托（lazy/observable）",ch:"访问控制边界",ap:"Binder Proxy、延迟加载、权限代理",rk:"动态代理引入反射/生成代码、栈不直观；Proxy 控访问，Decorator 叠职责"},
+    {n:"Composite",c:"结构型",kf:"组合函数树（Compose）",ch:"树结构透明处理（叶子与容器统一接口）",ap:"View 树、文件目录、表达式树",rk:"递归深度与遍历次数成本；容器承载过多语义破坏 SRP"},
+    {n:"Flyweight",c:"结构型",kf:"池 / 享元",ch:"细粒度对象规模（内在/外在状态分离）",ap:"BitmapPool、线程池、字符串驻留",rk:"共享必须不可变或严格同步；命中率与创建成本必须用数据验证，否则白优化"},
+    {n:"Strategy",c:"行为型",kf:"函数类型 (T)->R",ch:"整体算法替换",ap:"排序/压缩/编码策略、缓存策略",rk:"策略对象与配置增多；策略之间不持有上下文"},
+    {n:"Template Method",c:"行为型",kf:"组合 + 高阶函数 + Modifier 链",ch:"算法中的局部步骤",ap:"View.draw()/onDraw() 钩子、BaseAdapter 骨架",rk:"脆弱基类、钩子误用；骨架稳定且子类同属一抽象时才用"},
+    {n:"State",c:"行为型",kf:"sealed class + reducer + StateFlow",ch:"对象状态驱动行为并触发迁移",ap:"播放器/下载/订单/权限 FSM",rk:"非法事件/重复事件/并发事件/超时/持久化恢复必须定义；状态多后拆分子状态机"},
+    {n:"Observer",c:"行为型",kf:"Flow / StateFlow / snapshot state",ch:"一对多通知（状态先更新再通知）",ap:"LiveData、Compose state、监听器",rk:"粘性/背压/线程/生命周期语义各异；订阅必须可取消；观察者异常要隔离"},
+    {n:"Command",c:"行为型",kf:"函数对象 / 请求封装",ch:"请求生命周期（可排队/重试/撤销/审计）",ap:"路由导航、操作记录、任务队列",rk:"必须定义幂等键、重试副作用、执行超时、失败恢复"},
+    {n:"Chain of Responsibility",c:"行为型",kf:"显式 Pipeline",ch:"处理管线（继续/终止/异常语义）",ap:"OkHttp Interceptor、事件分发、校验链",rk:"顺序必须可追踪；链条每加一层都要算调用、分配与超时预算"},
+    {n:"Mediator",c:"行为型",kf:"中心协调器",ch:"网状依赖收敛为星型",ap:"表单联动、聊天室、复杂 UI 协作",rk:"可能变成新的 God Object；按业务用例拆分中介者"},
+    {n:"Visitor",c:"行为型",kf:"sealed class + when 穷尽匹配",ch:"稳定元素结构上的多种操作（双分派）",ap:"AST、注解处理、编译器 IR",rk:"新增元素类型迫使所有 Visitor 改；元素类型常变时不要用"},
+    {n:"Iterator",c:"行为型",kf:"Sequence / Flow 惰性流",ch:"遍历与惰性求值",ap:"集合遍历、协程生成器",rk:"资源关闭、并发修改防护、迭代器生命周期"},
+    {n:"Memento",c:"行为型",kf:"快照 / 序列化",ch:"状态保存与恢复（撤销/草稿）",ap:"编辑撤销栈、进程恢复",rk:"快照必须有版本、大小、敏感字段与恢复失败策略"},
+    {n:"Interpreter",c:"行为型",kf:"DSL（infix/invoke/lambda receiver）",ch:"小型语法解释",ap:"规则 DSL、配置表达式",rk:"语法增长后必须转 AST + parser，否则变成不可维护条件树"},
+    {n:"Pub-Sub",c:"行为型",kf:"SharedFlow / Channel",ch:"发送方与接收方解耦（Broker）",ap:"事件总线、消息中间件",rk:"引入路由/交付/持久化/诊断成本；不要把进程内回调都叫观察者模式"},
+    {n:"AOP",c:"机制",kf:"切面注解/字节码插桩",ch:"横切关注点（日志/埋点/事务/权限）",ap:"埋点框架、性能监控",rk:"切点过宽、代理过深、栈不直观、事务线程上下文丢失；必须有开关/采样/回退"},
+    {n:"IoC / DI / SL",c:"机制",kf:"构造器注入 / Hilt / Koin",ch:"依赖组装与所有权",ap:"App 级依赖图",rk:"Service Locator 隐藏依赖；DI ≠ DIP，关键是抽象拥有者与依赖方向"},
+    {n:"SPI",c:"机制",kf:"服务发现 / 插件",ch:"稳定契约 + 运行时发现",ap:"插件化、模块间服务",rk:"优先级/冲突/类加载器隔离/版本兼容/回退；单实现时 DI 更简单"},
+    {n:"泛型与变型",c:"机制",kf:"out/in、inline reified",ch:"编译期类型约束（PECS）",ap:"公共 API 设计",rk:"擦除后不能 new T()/T.class；改上界/变型破坏调用方源码兼容"},
+    {n:"UML 关系",c:"机制",kf:"所有权图 / 时序图",ch:"结构、时序与所有权的表达",ap:"设计评审、ADR",rk:"聚合/组合看创建方与销毁方；时序图必须画线程、回调、异常、取消"},
+    {n:"函数式 Monad",c:"机制",kf:"Result / Flow / runCatching",ch:"副作用组合（错误即值）",ap:"结构化错误处理、异步数据流",rk:"学习曲线与栈可读性；与异常是两种错误模型，需按场景选择"}
+  ];
+
+  var box = document.getElementById("patterns");
+  var CAT_COLOR = {"创建型":"#4ADE80","结构型":"#2DD4BF","行为型":"#F5B04C","机制":"#F87171"};
+
+  function card(p){
+    return '<div class="pat" data-c="'+p.c+'">'+
+      '<div class="pat-head" role="button" tabindex="0" aria-expanded="false">'+
+      '<span class="catdot" style="background:'+CAT_COLOR[p.c]+'"></span>'+
+      '<span class="pn">'+p.n+'</span>'+
+      '<span class="kf">'+p.c+'</span>'+
+      '<span class="chev">▶</span></div>'+
+      '<div class="pat-body">'+
+      '<div class="row"><b>隔离的变化：</b>'+p.ch+'</div>'+
+      '<div class="row"><b>Kotlin 形态：</b>'+p.kf+'</div>'+
+      '<div class="row"><b>Android/JDK 落点：</b>'+p.ap+'</div>'+
+      '<div class="row warn"><b>运行时风险：</b>'+p.rk+'</div>'+
+      '</div></div>';
+  }
+
+  function render(f){
+    box.classList.toggle("all29", f === "all");
+    box.innerHTML = D.filter(function(p){ return f==="all" || p.c===f; }).map(card).join("");
+    bindCards();
+  }
+
+  function bindCards(){
+    var heads = box.querySelectorAll(".pat-head");
+    for (var i=0;i<heads.length;i++){
+      (function(h){
+        var toggle = function(){
+          var pat = h.parentNode;
+          var open = pat.classList.toggle("open");
+          h.setAttribute("aria-expanded", open ? "true" : "false");
+        };
+        h.addEventListener("click", toggle);
+        h.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggle(); } });
+      })(heads[i]);
+    }
+  }
+
+  var bar = document.getElementById("filterbar");
+  var btns = bar.querySelectorAll(".fbtn");
+  for (var j=0;j<btns.length;j++){
+    (function(b){
+      b.addEventListener("click", function(){
+        for (var k=0;k<btns.length;k++){ btns[k].classList.remove("active"); }
+        b.classList.add("active");
+        render(b.getAttribute("data-f"));
+      });
+    })(btns[j]);
+  }
+
+  render("all");
+})();
+</script>
+</body>
+</html>

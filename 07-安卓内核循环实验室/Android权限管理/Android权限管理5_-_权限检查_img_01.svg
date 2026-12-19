@@ -1,0 +1,470 @@
+  <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentstyletype="text/css" height="926px" preserveAspectRatio="none" style="width:1432px;height:926px;background:#FFFFFF;" version="1.1" viewBox="0 0 1432 926" width="1432px" zoomAndPan="magnify">
+   <defs>
+   </defs>
+   <g>
+    <g>
+     <rect fill="none" height="284.5" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1.0;" width="444" x="982" y="270.199">
+     </rect>
+     <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="66" x="1171" y="285.1941">
+      
+      
+      
+      App 进程
+     </text>
+    </g>
+    <g>
+     <rect fill="none" height="868.5" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:1.0;" width="951" x="7" y="52.199">
+     </rect>
+     <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="116" x="424.5" y="67.1941">
+      
+      
+      
+      system_server
+     </text>
+    </g>
+    <g>
+     <path d="M498.5,95.199 L585.5,95.199 A3.75,3.75 0 0 1 588,97.699 L595,117.4959 L931.5,117.4959 A2.5,2.5 0 0 1 934,119.9959 L934,373.199 A2.5,2.5 0 0 1 931.5,375.699 L498.5,375.699 A2.5,2.5 0 0 1 496,373.199 L496,97.699 A2.5,2.5 0 0 1 498.5,95.199 " fill="none" style="stroke:#000000;stroke-width:1.5;">
+     </path>
+     <line style="stroke:#000000;stroke-width:1.5;" x1="496" x2="595" y1="117.4959" y2="117.4959">
+     </line>
+     <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="86" x="500" y="110.1941">
+      
+      
+      
+      Binder 入口
+     </text>
+    </g>
+    <g>
+     <path d="M597.5,449.199 L677.5,449.199 A3.75,3.75 0 0 1 680,451.699 L687,471.4959 L790.5,471.4959 A2.5,2.5 0 0 1 793,473.9959 L793,543.699 A2.5,2.5 0 0 1 790.5,546.199 L597.5,546.199 A2.5,2.5 0 0 1 595,543.699 L595,451.699 A2.5,2.5 0 0 1 597.5,449.199 " fill="none" style="stroke:#000000;stroke-width:1.5;">
+     </path>
+     <line style="stroke:#000000;stroke-width:1.5;" x1="595" x2="687" y1="471.4959" y2="471.4959">
+     </line>
+     <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="79" x="599" y="464.1941">
+      
+      
+      
+      Service 层
+     </text>
+    </g>
+    <g>
+     <path d="M33.5,611.699 L94.5,611.699 A3.75,3.75 0 0 1 97,614.199 L104,633.9959 L741.5,633.9959 A2.5,2.5 0 0 1 744,636.4959 L744,723.199 A2.5,2.5 0 0 1 741.5,725.699 L33.5,725.699 A2.5,2.5 0 0 1 31,723.199 L31,614.199 A2.5,2.5 0 0 1 33.5,611.699 " fill="none" style="stroke:#000000;stroke-width:1.5;">
+     </path>
+     <line style="stroke:#000000;stroke-width:1.5;" x1="31" x2="104" y1="633.9959" y2="633.9959">
+     </line>
+     <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="60" x="35" y="626.6941">
+      
+      
+      
+      核心引擎
+     </text>
+    </g>
+    <g>
+     <path d="M284.5,441.199 L345.5,441.199 A3.75,3.75 0 0 1 348,443.699 L355,463.4959 L417.5,463.4959 A2.5,2.5 0 0 1 420,465.9959 L420,551.699 A2.5,2.5 0 0 1 417.5,554.199 L284.5,554.199 A2.5,2.5 0 0 1 282,551.699 L282,443.699 A2.5,2.5 0 0 1 284.5,441.199 " fill="none" style="stroke:#000000;stroke-width:1.5;">
+     </path>
+     <line style="stroke:#000000;stroke-width:1.5;" x1="282" x2="355" y1="463.4959" y2="463.4959">
+     </line>
+     <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="60" x="286" y="456.1941">
+      
+      
+      
+      内存状态
+     </text>
+    </g>
+    <g>
+     <path d="M592.5,782.699 L623.5,782.699 A3.75,3.75 0 0 1 626,785.199 L633,804.9959 L813.5,804.9959 A2.5,2.5 0 0 1 816,807.4959 L816,894.199 A2.5,2.5 0 0 1 813.5,896.699 L592.5,896.699 A2.5,2.5 0 0 1 590,894.199 L590,785.199 A2.5,2.5 0 0 1 592.5,782.699 " fill="none" style="stroke:#000000;stroke-width:1.5;">
+     </path>
+     <line style="stroke:#000000;stroke-width:1.5;" x1="590" x2="633" y1="804.9959" y2="804.9959">
+     </line>
+     <text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacing" textLength="30" x="594" y="797.6941">
+      
+      
+      
+      判定
+     </text>
+    </g>
+    <g>
+     <rect fill="#F1F1F1" height="46.2969" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="122" x="1288" y="313.699">
+     </rect>
+     <rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="1390" y="318.699">
+     </rect>
+     <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="1388" y="320.699">
+     </rect>
+     <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="1388" y="324.699">
+     </rect>
+     <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="82" x="1303" y="346.6941">
+      
+      
+      
+      ContextImpl
+     </text>
+    </g>
+    <g>
+     <rect fill="#F1F1F1" height="62.5938" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="176" x="1042" y="475.699">
+     </rect>
+     <rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="1198" y="480.699">
+     </rect>
+     <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="1196" y="482.699">
+     </rect>
+     <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="1196" y="486.699">
+     </rect>
+     <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="136" x="1057" y="508.6941">
+      
+      
+      
+      PermissionManager
+     </text>
+     <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="103" x="1057" y="524.991">
+      
+      
+      
+      (static+Cache)
+     </text>
+    </g>
+    <g>
+     <rect fill="#F1F1F1" height="62.5938" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="250" x="998" y="305.199">
+     </rect>
+     <rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="1228" y="310.199">
+     </rect>
+     <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="1226" y="312.199">
+     </rect>
+     <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="1226" y="316.199">
+     </rect>
+     <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="107" x="1013" y="338.1941">
+      
+      
+      
+      ActivityManager
+     </text>
+     <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="210" x="1013" y="354.491">
+      
+      
+      
+      (checkComponentPermission)
+     </text>
+    </g>
+    <g>
+     <rect fill="#F1F1F1" height="46.2969" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="215" x="702.5" y="130.199">
+     </rect>
+     <rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="897.5" y="135.199">
+     </rect>
+     <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="895.5" y="137.199">
+     </rect>
+     <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="895.5" y="141.199">
+     </rect>
+     <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="175" x="717.5" y="163.1941">
+      
+      
+      
+      IPermissionManager.Stub
+     </text>
+    </g>
+    <g>
+     <rect fill="#F1F1F1" height="46.2969" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="226" x="562" y="313.699">
+     </rect>
+     <rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="768" y="318.699">
+     </rect>
+     <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="766" y="320.699">
+     </rect>
+     <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="766" y="324.699">
+     </rect>
+     <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="186" x="577" y="346.6941">
+      
+      
+      
+      PermissionManagerService
+     </text>
+    </g>
+    <g>
+     <rect fill="#F1F1F1" height="46.2969" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="150" x="512" y="130.199">
+     </rect>
+     <rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="642" y="135.199">
+     </rect>
+     <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="640" y="137.199">
+     </rect>
+     <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="640" y="141.199">
+     </rect>
+     <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="110" x="527" y="163.1941">
+      
+      
+      
+      IActivityManager
+     </text>
+    </g>
+    <g>
+     <rect fill="#F1F1F1" height="46.2969" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="166" x="611" y="484.199">
+     </rect>
+     <rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="757" y="489.199">
+     </rect>
+     <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="755" y="491.199">
+     </rect>
+     <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="755" y="495.199">
+     </rect>
+     <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="126" x="626" y="517.1941">
+      
+      
+      
+      PermissionService
+     </text>
+    </g>
+    <g>
+     <rect fill="#F1F1F1" height="62.5938" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="205" x="523.5" y="646.699">
+     </rect>
+     <rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="708.5" y="651.699">
+     </rect>
+     <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="706.5" y="653.699">
+     </rect>
+     <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="706.5" y="657.699">
+     </rect>
+     <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="165" x="538.5" y="679.6941">
+      
+      
+      
+      AccessCheckingService
+     </text>
+     <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="159" x="538.5" y="695.991">
+      
+      
+      
+      (getState/mutateState)
+     </text>
+    </g>
+    <g>
+     <rect fill="#F1F1F1" height="46.2969" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="194" x="289" y="655.199">
+     </rect>
+     <rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="463" y="660.199">
+     </rect>
+     <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="461" y="662.199">
+     </rect>
+     <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="461" y="666.199">
+     </rect>
+     <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="154" x="304" y="688.1941">
+      
+      
+      
+      AppIdPermissionPolicy
+     </text>
+    </g>
+    <g>
+     <rect fill="#F1F1F1" height="46.2969" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="202" x="47" y="655.199">
+     </rect>
+     <rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="229" y="660.199">
+     </rect>
+     <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="227" y="662.199">
+     </rect>
+     <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="227" y="666.199">
+     </rect>
+     <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="162" x="62" y="688.1941">
+      
+      
+      
+      DevicePermissionPolicy
+     </text>
+    </g>
+    <g>
+     <path d="M298,486.199 C298,476.199 351,476.199 351,476.199 C351,476.199 404,476.199 404,486.199 L404,527.7928 C404,537.7928 351,537.7928 351,537.7928 C351,537.7928 298,537.7928 298,527.7928 L298,486.199 " fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;">
+     </path>
+     <path d="M298,486.199 C298,496.199 351,496.199 351,496.199 C351,496.199 404,496.199 404,486.199 " fill="none" style="stroke:#181818;stroke-width:0.5;">
+     </path>
+     <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="86" x="308" y="513.1941">
+      
+      
+      
+      AccessState
+     </text>
+     <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="63" x="308" y="529.491">
+      
+      
+      
+      @Volatile
+     </text>
+    </g>
+    <g>
+     <rect fill="#F1F1F1" height="62.5938" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="193" x="606.5" y="817.699">
+     </rect>
+     <rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="779.5" y="822.699">
+     </rect>
+     <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="777.5" y="824.699">
+     </rect>
+     <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="777.5" y="828.699">
+     </rect>
+     <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="112" x="621.5" y="850.6941">
+      
+      
+      
+      PermissionFlags
+     </text>
+     <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="153" x="621.5" y="866.991">
+      
+      
+      
+      (isPermissionGranted)
+     </text>
+    </g>
+    <g>
+     <ellipse cx="1041" cy="153.199" fill="#F1F1F1" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;">
+     </ellipse>
+     <text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="30" x="1026" y="183.1941">
+      
+      
+      
+      AMS
+     </text>
+    </g>
+    <g>
+     <path d="M1320.37,359.727 C1281.88,389.344 1218.0154,438.4803 1174.5254,471.9403 " fill="none" style="stroke:#181818;stroke-width:1.0;">
+     </path>
+     <polygon fill="#181818" points="1169.77,475.599,1179.3423,473.2812,1173.7328,472.5501,1174.464,466.9407,1169.77,475.599" style="stroke:#181818;stroke-width:1.0;">
+     </polygon>
+     <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="147" x="1253" y="421.2659">
+      
+      
+      
+      ① checkSelfPermission
+     </text>
+    </g>
+    <g>
+     <path d="M1044.17,475.647 C994.66,455.052 933.413,424.222 888,383.699 C839.759,340.653 856.542,304.906 808,262.199 C763.033,222.637 706.6145,196.1372 659.7165,178.3362 " fill="none" style="stroke:#181818;stroke-width:1.0;stroke-dasharray:7.0,7.0;">
+     </path>
+     <polygon fill="#181818" points="654.107,176.207,661.1018,183.1405,658.7816,177.9813,663.9407,175.6611,654.107,176.207" style="stroke:#181818;stroke-width:1.0;">
+     </polygon>
+     <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="88" x="889" y="333.7659">
+      
+      
+      
+      ② cache miss
+     </text>
+     <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="65" x="900.5" y="348.8987">
+      
+      
+      
+      Binder IPC
+     </text>
+    </g>
+    <g>
+     <path d="M598.929,129.998 C616.54,98.714 652.798,44.579 702,24.199 C745.936,6 872.064,6 916,24.199 C975.928,49.022 1017.9569,113.4911 1032.7469,138.7351 " fill="none" style="stroke:#181818;stroke-width:1.0;">
+     </path>
+     <polygon fill="#181818" points="1035.78,143.912,1034.6817,134.1246,1033.2524,139.5979,1027.7791,138.1687,1035.78,143.912" style="stroke:#181818;stroke-width:1.0;">
+     </polygon>
+    </g>
+    <g>
+     <path d="M1044.74,162.469 C1055.95,187.296 1087.2802,256.6289 1106.5902,299.3809 " fill="none" style="stroke:#181818;stroke-width:1.0;">
+     </path>
+     <polygon fill="#181818" points="1109.06,304.849,1109.0007,295.0003,1107.0018,300.2923,1101.7099,298.2934,1109.06,304.849" style="stroke:#181818;stroke-width:1.0;">
+     </polygon>
+     <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="64" x="1085" y="242.7659">
+      
+      
+      
+      ③ internal
+     </text>
+    </g>
+    <g>
+     <path d="M845.4946,179.6942 C875.3136,200.7712 917.365,229.457 960,254.199 C991.33,272.382 1027.24,290.604 1057.37,305.192 " fill="none" style="stroke:#181818;stroke-width:1.0;">
+     </path>
+     <polygon fill="#181818" points="840.595,176.231,845.6356,184.6922,844.678,179.117,850.2532,178.1594,840.595,176.231" style="stroke:#181818;stroke-width:1.0;">
+     </polygon>
+     <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="81" x="970.5" y="235.2659">
+      
+      
+      
+      ④ Binder IPC
+     </text>
+     <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="100" x="961" y="250.3987">
+      
+      
+      
+      (same process)
+     </text>
+    </g>
+    <g>
+     <path d="M793.446,176.454 C767.466,211.384 720.9918,273.8646 695.0588,308.7316 " fill="none" style="stroke:#181818;stroke-width:1.0;">
+     </path>
+     <polygon fill="#181818" points="691.478,313.546,700.0587,308.7116,694.462,309.534,693.6396,303.9373,691.478,313.546" style="stroke:#181818;stroke-width:1.0;">
+     </polygon>
+    </g>
+    <g>
+     <path d="M677.484,359.727 C681.125,392.02 687.2018,445.9068 690.8428,478.2028 " fill="none" style="stroke:#181818;stroke-width:1.0;">
+     </path>
+     <polygon fill="#181818" points="691.515,484.165,694.4816,474.7735,690.9549,479.1965,686.5319,475.6698,691.515,484.165" style="stroke:#181818;stroke-width:1.0;">
+     </polygon>
+     <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="103" x="686" y="421.2659">
+      
+      
+      
+      ⑤ LocalServices
+     </text>
+    </g>
+    <g>
+     <path d="M685.11,530.293 C673.158,559.997 654.0916,607.3827 640.5886,640.9427 " fill="none" style="stroke:#181818;stroke-width:1.0;">
+     </path>
+     <polygon fill="#181818" points="638.349,646.509,645.4193,639.6526,640.2154,641.8704,637.9976,636.6664,638.349,646.509" style="stroke:#181818;stroke-width:1.0;">
+     </polygon>
+     <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="88" x="666" y="591.7659">
+      
+      
+      
+      ⑥ getState{}
+     </text>
+    </g>
+    <g>
+     <path d="M588.886,646.622 C563.119,626.126 527.527,599.234 494,578.699 C465.321,561.133 437.0941,546.8918 409.6331,534.1168 " fill="none" style="stroke:#181818;stroke-width:1.0;">
+     </path>
+     <polygon fill="#181818" points="404.193,531.586,410.666,539.0089,408.7265,533.695,414.0404,531.7554,404.193,531.586" style="stroke:#181818;stroke-width:1.0;">
+     </polygon>
+     <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="109" x="518" y="591.7659">
+      
+      
+      
+      ⑦ @Volatile read
+     </text>
+    </g>
+    <g>
+     <path d="M345.087,538.527 C342.808,555.535 341.664,577.024 346,595.699 C350.955,617.04 359.2693,634.0677 368.6243,649.8967 " fill="none" style="stroke:#181818;stroke-width:1.0;">
+     </path>
+     <polygon fill="#181818" points="371.677,655.062,370.5415,645.2788,369.1331,650.7575,363.6543,649.3491,371.677,655.062" style="stroke:#181818;stroke-width:1.0;">
+     </polygon>
+     <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="140" x="347" y="591.7659">
+      
+      
+      
+      ⑧ getPermissionFlags
+     </text>
+    </g>
+    <g>
+     <path d="M297.859,534.73 C276.344,546.699 251.931,561.919 232,578.699 C204.835,601.569 182.7596,628.8953 167.1166,650.1673 " fill="none" style="stroke:#181818;stroke-width:1.0;">
+     </path>
+     <polygon fill="#181818" points="163.562,655.001,172.1164,650.1202,166.5242,650.9729,165.6714,645.3807,163.562,655.001" style="stroke:#181818;stroke-width:1.0;">
+     </polygon>
+     <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="100" x="233" y="591.7659">
+      
+      
+      
+      ⑧ device-aware
+     </text>
+    </g>
+    <g>
+     <path d="M427.442,701.293 C483.244,731.042 577.4874,781.2853 640.4224,814.8373 " fill="none" style="stroke:#181818;stroke-width:1.0;">
+     </path>
+     <polygon fill="#181818" points="645.717,817.66,639.6569,809.8963,641.3048,815.3078,635.8934,816.9557,645.717,817.66" style="stroke:#181818;stroke-width:1.0;">
+     </polygon>
+     <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="46" x="546" y="762.7659">
+      
+      
+      
+      ⑨ flags
+     </text>
+    </g>
+    <g>
+     <path d="M721.836,817.672 C750.779,766.615 799.411,661.362 765,578.699 C756.989,559.455 745.5076,546.5897 730.6606,534.2847 " fill="none" style="stroke:#181818;stroke-width:1.0;">
+     </path>
+     <polygon fill="#181818" points="726.041,530.456,730.418,539.2788,729.8907,533.6466,735.5229,533.1193,726.041,530.456" style="stroke:#181818;stroke-width:1.0;">
+     </polygon>
+     <text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="131" x="778" y="682.7659">
+      
+      
+      
+      ⑩ GRANTED/DENIED
+     </text>
+    </g>
+   </g>
+  </svg>

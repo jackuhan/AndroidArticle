@@ -1,0 +1,143 @@
+<html style="margin:0;padding:0;">
+<title>知识体系与演进方向总览</title>
+<div style="width:100%;box-sizing:border-box;background:#0d1117;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;padding:20px 18px 28px;">
+<style>
+  .wrap{max-width:1080px;margin:0 auto;}
+  h1{font-size:22px;margin:0 0 4px;color:#f0f6fc;}
+  .sub{font-size:13px;color:#8b949e;margin:0 0 18px;line-height:1.6;}
+  h2{font-size:16px;margin:22px 0 10px;color:#f0f6fc;border-left:4px solid #58a6ff;padding-left:8px;}
+  .card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px 16px 12px;margin-bottom:14px;}
+  .band{display:flex;align-items:stretch;margin-bottom:14px;}
+  .band-title{width:118px;flex:none;font-size:13px;font-weight:700;color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;padding:6px;text-align:center;line-height:1.4;}
+  .band-body{flex:1;position:relative;margin-left:14px;padding:4px 0 0;}
+  .band-line{position:absolute;top:15px;left:0;right:0;height:2px;background:#30363d;border-radius:1px;}
+  .miles{position:relative;display:flex;justify-content:space-between;align-items:flex-start;}
+  .mile{width:23%;text-align:center;position:relative;}
+  .mile .dot{width:10px;height:10px;border-radius:50%;background:#58a6ff;border:2px solid #0d1117;box-shadow:0 0 0 2px #58a6ff;margin:0 auto 6px;}
+  .mile .t{font-size:12.5px;font-weight:700;color:#e6edf3;line-height:1.35;}
+  .mile .d{font-size:11.5px;color:#8b949e;line-height:1.4;margin-top:2px;}
+  .pyr{display:flex;flex-direction:column;align-items:center;}
+  .layer{width:100%;color:#fff;border-radius:6px;text-align:center;font-size:12.5px;font-weight:700;padding:7px 8px;box-sizing:border-box;line-height:1.45;}
+  .layer .en{display:block;font-size:10.5px;font-weight:400;opacity:.92;}
+  .cmp{display:flex;gap:14px;flex-wrap:wrap;}
+  .cmp-col{flex:1;min-width:280px;border-radius:10px;padding:12px 14px;}
+  .cmp-col h3{margin:0 0 8px;font-size:14px;}
+  .cmp-col ul{margin:0;padding-left:16px;font-size:13px;line-height:1.75;color:#c9d1d9;}
+  .down{background:#2a1215;border:1px solid #7d2b2b;}
+  .down h3{color:#f85149;}
+  .up{background:#12271b;border:1px solid #238636;}
+  .up h3{color:#3fb950;}
+  .note{font-size:12px;color:#8b949e;margin-top:10px;line-height:1.6;}
+</style>
+
+<div class="wrap">
+  <h1>计算机基础与 Android 专家成长 · 知识体系与演进方向</h1>
+  <p class="sub">融合深度版总览（对应 00-融合深度版.md）：六层能力金字塔定结构，五条演进时间线看走向，技能价值对比定投入。</p>
+
+  <h2>一、六层能力金字塔：自下而上决策，自上而下牵引</h2>
+  <div class="card">
+    <div class="pyr">
+      <div class="layer" style="background:#238636;width:26%;">方向层 · 技术演进与行业趋势<span class="en">学什么、押注什么、警惕什么</span></div>
+      <div class="layer" style="background:#d29922;width:42%;">治理层 · 可观测 / 灰度 / 门禁 / 复盘<span class="en">把知识沉淀为可演进系统</span></div>
+      <div class="layer" style="background:#1f6feb;width:58%;">网络层 · TCP / HTTP·TLS / 零拷贝 / 连接治理<span class="en">跨进程与跨机器时延、安全闭环</span></div>
+      <div class="layer" style="background:#0e8a86;width:74%;">运行时层 · JVM / ART / GC / 锁 / Binder / JIT-AOT<span class="en">代码真正“跑”在哪</span></div>
+      <div class="layer" style="background:#3d444d;width:88%;">结构层 · 数据结构 / 算法 / 容器 / 索引 / 图与区间<span class="en">把约束翻译成机制</span></div>
+      <div class="layer" style="background:#21262d;width:100%;">地基层 · 复杂度 / 内存布局 / 并发语义 / 协议语义<span class="en">所有决策的证据来源</span></div>
+    </div>
+    <p class="note">多数人把时间花在“结构层”背诵上；面试与工作真正筛人的是“地基层 + 治理层”——在给定约束下给出机制、代价与验证路径。</p>
+  </div>
+
+  <h2>二、五条技术演进时间线（2026-10 视角）</h2>
+  <div class="card">
+    <div class="band">
+      <div class="band-title" style="background:#1f6feb;">JVM / GC</div>
+      <div class="band-body">
+        <div class="band-line"></div>
+        <div class="miles">
+          <div class="mile"><div class="dot"></div><div class="t">CMS 废弃</div><div class="d">JDK9 标废 / 14 移除（浮动垃圾、并发失败）</div></div>
+          <div class="mile"><div class="dot"></div><div class="t">G1 默认</div><div class="d">JDK9 起默认，Region + 可预测暂停</div></div>
+          <div class="mile"><div class="dot"></div><div class="t">ZGC 生产</div><div class="d">JDK15：着色指针 + 读屏障，暂停与堆大小无关（亚毫秒）</div></div>
+          <div class="mile"><div class="dot"></div><div class="t">分代 ZGC</div><div class="d">JEP439 于 JDK21 引入、JEP474 于 23 默认；低延迟 + 高吞吐兼得</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="band">
+      <div class="band-title" style="background:#0e8a86;">Java 并发</div>
+      <div class="band-body">
+        <div class="band-line"></div>
+        <div class="miles">
+          <div class="mile"><div class="dot"></div><div class="t">线程池 + 回调</div><div class="d">平台线程昂贵，池化复用；回调链难维护</div></div>
+          <div class="mile"><div class="dot"></div><div class="t">虚拟线程</div><div class="d">JDK21 正式；阻塞廉价；防 pinning 陷阱</div></div>
+          <div class="mile"><div class="dot"></div><div class="t">结构化并发</div><div class="d">JDK24 正式：StructuredTaskScope 全成或全消</div></div>
+          <div class="mile"><div class="dot"></div><div class="t">Scoped Values</div><div class="d">JDK25 正式：替代 ThreadLocal 的上下文传递</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="band">
+      <div class="band-title" style="background:#a371f7;">网络协议</div>
+      <div class="band-body">
+        <div class="band-line"></div>
+        <div class="miles">
+          <div class="mile"><div class="dot"></div><div class="t">HTTP/1.1</div><div class="d">持久连接，但队头阻塞</div></div>
+          <div class="mile"><div class="dot"></div><div class="t">HTTP/2</div><div class="d">二进制帧 / 多路复用 / HPACK；TCP 丢包仍阻塞</div></div>
+          <div class="mile"><div class="dot"></div><div class="t">HTTP/3 + QUIC</div><div class="d">约 35% 站点支持；stream 级独立重传、0-RTT、连接迁移</div></div>
+          <div class="mile"><div class="dot"></div><div class="t">MoQ</div><div class="d">Media over QUIC：解决媒体级依赖阻塞</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="band">
+      <div class="band-title" style="background:#d29922;">Android 运行时</div>
+      <div class="band-body">
+        <div class="band-line"></div>
+        <div class="miles">
+          <div class="mile"><div class="dot"></div><div class="t">Dalvik</div><div class="d">解释执行 + JIT</div></div>
+          <div class="mile"><div class="dot"></div><div class="t">ART 5.0</div><div class="d">AOT 全量编译</div></div>
+          <div class="mile"><div class="dot"></div><div class="t">CC 并发压缩 8.0</div><div class="d">每次 GC 压缩堆，仅线程根短停顿</div></div>
+          <div class="mile"><div class="dot"></div><div class="t">分代 CC + PGO 10+</div><div class="d">分代回收 + 云端 Profile 预编译</div></div>
+          <div class="mile"><div class="dot"></div><div class="t">BP + 16KB 12~15</div><div class="d">Baseline Profiles 首启快约 30%；16KB 页重塑 native 对齐</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="band">
+      <div class="band-title" style="background:#238636;">系统软件</div>
+      <div class="band-body">
+        <div class="band-line"></div>
+        <div class="miles">
+          <div class="mile"><div class="dot"></div><div class="t">C/C++</div><div class="d">性能强，内存安全漏洞主源</div></div>
+          <div class="mile"><div class="dot"></div><div class="t">Rust 进平台</div><div class="d">Android12 起为平台语言；漏洞占比 76%→&lt;20%；已入内核</div></div>
+          <div class="mile"><div class="dot"></div><div class="t">epoll → io_uring</div><div class="d">统一异步 I/O，减少 syscall 与上下文切换</div></div>
+          <div class="mile"><div class="dot"></div><div class="t">iptables → eBPF/XDP</div><div class="d">内核可编程、JIT 原生速度；零埋点观测 100% 流量</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>三、AI 时代技能价值对比：贬值 vs 升值</h2>
+  <div class="card">
+    <div class="cmp">
+      <div class="cmp-col down">
+        <h3>正在贬值（AI 可替代的“熟练度”）</h3>
+        <ul>
+          <li>背诵型八股：API 名称、参数、流程默写</li>
+          <li>手写常见算法与数据结构实现</li>
+          <li>按模板 CRUD / 按稿还原 UI</li>
+          <li>单机调参、靠经验猜瓶颈</li>
+          <li>静态架构图、模式名称罗列</li>
+        </ul>
+      </div>
+      <div class="cmp-col up">
+        <h3>正在升值（AI 无法替你做判断）</h3>
+        <ul>
+          <li>机制推导：为什么这样设计、代价是什么</li>
+          <li>选型 + 组合 + 量化权衡（LSM/B+树/Roaring/FST）</li>
+          <li>拆约束、定契约、管质量、保安全</li>
+          <li>端到端证据链：trace → 根因 → 门禁 → 复盘</li>
+          <li>概念追问与批判性验证（AI 协作元技能）</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">实证：盲从 AI 输出的工程师理解缺口约 17%、bug 多 1.7 倍；“概念追问”式协作可保持甚至增强学习效果。地基越深，越能正确使用 AI。</p>
+  </div>
+</div>
+</div>
+</html>

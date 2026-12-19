@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>代码重构法则 · 知识全景与演进地图（GitHub Dark）</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0d1117; }
+  body { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .wrap { max-width: 1260px; margin: 0 auto; padding: 12px; }
+  svg { display: block; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<svg viewBox="0 0 1200 880" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="代码重构法则知识全景图（GitHub Dark 主题）">
+  <rect width="1200" height="880" fill="#0d1117"/>
+  <rect x="0" y="0" width="1200" height="56" fill="#161b22"/>
+  <line x1="0" y1="56" x2="1200" y2="56" stroke="#30363d" stroke-width="1"/>
+  <text x="40" y="36" font-size="22" font-weight="700" fill="#e6edf3">代码重构法则 · 知识全景与演进地图</text>
+  <text x="1160" y="36" text-anchor="end" font-size="12" fill="#8b949e">判断框架 × 技法 × 高阶 × 演进 × 成长</text>
+
+  <text x="40" y="88" font-size="16" font-weight="700" fill="#e6edf3">① 专家判断框架（第一部分）</text>
+  <rect x="40" y="102" width="270" height="86" rx="8" fill="#11233a" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="60" y="128" font-size="14" font-weight="700" fill="#e6edf3">目标：降低变化成本</text>
+  <text x="60" y="148" font-size="12" fill="#9da7b3">维护成本 ≈ 变化原因×调用点</text>
+  <text x="60" y="166" font-size="12" fill="#9da7b3">×隐式状态×验证成本</text>
+  <rect x="330" y="102" width="270" height="86" rx="8" fill="#11233a" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="350" y="128" font-size="14" font-weight="700" fill="#e6edf3">四问定方向</text>
+  <text x="350" y="148" font-size="12" fill="#9da7b3">什么一起变？数据归谁？</text>
+  <text x="350" y="166" font-size="12" fill="#9da7b3">依赖什么？变体怎么落？</text>
+  <rect x="620" y="102" width="270" height="86" rx="8" fill="#11233a" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="640" y="128" font-size="14" font-weight="700" fill="#e6edf3">五把尺子</text>
+  <text x="640" y="148" font-size="12" fill="#9da7b3">变化轴 · 依赖方向</text>
+  <text x="640" y="166" font-size="12" fill="#9da7b3">数据所有权 · 扩展成本 · 验证成本</text>
+  <rect x="910" y="102" width="250" height="86" rx="8" fill="#11233a" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="930" y="128" font-size="14" font-weight="700" fill="#e6edf3">异味因果链</text>
+  <text x="930" y="148" font-size="12" fill="#9da7b3">复制粘贴→数据群→长方法</text>
+  <text x="930" y="166" font-size="12" fill="#9da7b3">→大类→回归风险</text>
+
+  <text x="40" y="224" font-size="16" font-weight="700" fill="#e6edf3">② 技法六层（原稿全量保留，第二~六部分）　→　③ 高阶干货七块（新增，第七~十三部分）</text>
+  <g font-size="12.5">
+    <rect x="40" y="244" width="520" height="46" rx="8" fill="#12281d" stroke="#3fb950" stroke-width="1.3"/>
+    <text x="58" y="266" font-weight="700" fill="#e6edf3">方法级重构</text>
+    <text x="58" y="282" font-size="11.5" fill="#9da7b3">提取法 · 临时变量分类 · 长参数来源 · 方法对象</text>
+    <rect x="40" y="302" width="520" height="46" rx="8" fill="#12281d" stroke="#3fb950" stroke-width="1.3"/>
+    <text x="58" y="324" font-weight="700" fill="#e6edf3">类职责与协作</text>
+    <text x="58" y="340" font-size="11.5" fill="#9da7b3">提取类 · 移动方法 · 接口 · 子类 · 组合</text>
+    <rect x="40" y="360" width="520" height="46" rx="8" fill="#12281d" stroke="#3fb950" stroke-width="1.3"/>
+    <text x="58" y="382" font-weight="700" fill="#e6edf3">条件分支与多态</text>
+    <text x="58" y="398" font-size="11.5" fill="#9da7b3">switch 判定 · 策略 · 多态 · 类型码 · Null Object</text>
+    <rect x="40" y="418" width="520" height="46" rx="8" fill="#12281d" stroke="#3fb950" stroke-width="1.3"/>
+    <text x="58" y="440" font-weight="700" fill="#e6edf3">原始数据与数据群</text>
+    <text x="58" y="456" font-size="11.5" fill="#9da7b3">值对象 · @JvmInline · DTO / 领域分层</text>
+    <rect x="40" y="476" width="520" height="46" rx="8" fill="#12281d" stroke="#3fb950" stroke-width="1.3"/>
+    <text x="58" y="498" font-weight="700" fill="#e6edf3">工程化迁移与验证</text>
+    <text x="58" y="514" font-size="11.5" fill="#9da7b3">保护网 · 小步提交 · Android 线上风险 · 验收</text>
+    <rect x="40" y="534" width="520" height="46" rx="8" fill="#173d2a" stroke="#2ea043" stroke-width="1.3"/>
+    <text x="58" y="556" font-weight="700" fill="#e6edf3">大规模迁移（跨入高阶）</text>
+    <text x="58" y="572" font-size="11.5" fill="#9da7b3">绞杀者 · expand-contract · 灰度 · 一致性</text>
+
+    <rect x="600" y="244" width="268" height="46" rx="8" fill="#2b2013" stroke="#d29922" stroke-width="1.3"/>
+    <text x="618" y="266" font-weight="700" fill="#e6edf3">完整异味图谱</text>
+    <text x="618" y="282" font-size="11.5" fill="#9da7b3">发散/霰弹 · 特性嫉妒 · 平行继承…</text>
+    <rect x="600" y="302" width="268" height="46" rx="8" fill="#2b2013" stroke="#d29922" stroke-width="1.3"/>
+    <text x="618" y="324" font-weight="700" fill="#e6edf3">Connascence 耦合理论</text>
+    <text x="618" y="340" font-size="11.5" fill="#9da7b3">静态 5 型 · 动态 4 型 · 三规则</text>
+    <rect x="600" y="360" width="268" height="46" rx="8" fill="#2b2013" stroke="#d29922" stroke-width="1.3"/>
+    <text x="618" y="382" font-weight="700" fill="#e6edf3">量化度量体系</text>
+    <text x="618" y="398" font-size="11.5" fill="#9da7b3">CK 套件 · LCOM · 复杂度</text>
+    <rect x="600" y="418" width="268" height="46" rx="8" fill="#2b2013" stroke="#d29922" stroke-width="1.3"/>
+    <text x="618" y="440" font-weight="700" fill="#e6edf3">依赖结构原则</text>
+    <text x="618" y="456" font-size="11.5" fill="#9da7b3">ADP · SDP · SAP · 包内聚三原则</text>
+    <rect x="892" y="244" width="268" height="46" rx="8" fill="#2b2013" stroke="#d29922" stroke-width="1.3"/>
+    <text x="910" y="266" font-weight="700" fill="#e6edf3">自动化重构</text>
+    <text x="910" y="282" font-size="11.5" fill="#9da7b3">OpenRewrite · codemod · AST</text>
+    <rect x="892" y="302" width="268" height="46" rx="8" fill="#2b2013" stroke="#d29922" stroke-width="1.3"/>
+    <text x="910" y="324" font-weight="700" fill="#e6edf3">测试保护网进阶</text>
+    <text x="910" y="340" font-size="11.5" fill="#9da7b3">特性测试 · 黄金主 · 接缝 · 属性测试</text>
+    <rect x="892" y="360" width="268" height="46" rx="8" fill="#2b2013" stroke="#d29922" stroke-width="1.3"/>
+    <text x="910" y="382" font-weight="700" fill="#e6edf3">大规模迁移工程</text>
+    <text x="910" y="398" font-size="11.5" fill="#9da7b3">一致性工程 · 组织五“要”</text>
+    <rect x="892" y="418" width="268" height="46" rx="8" fill="#3a2c10" stroke="#bb8009" stroke-width="1.3"/>
+    <text x="910" y="440" font-weight="700" fill="#e6edf3">演进 · 趋势 · 锐评 · 成长</text>
+    <text x="910" y="456" font-size="11.5" fill="#9da7b3">第十四~十七部分 → 详见全文</text>
+  </g>
+
+  <text x="40" y="606" font-size="16" font-weight="700" fill="#e6edf3">④ 技术演进主线（第十四部分）</text>
+  <g font-size="12">
+    <rect x="40" y="620" width="176" height="64" rx="8" fill="#251b3a" stroke="#bc8cff" stroke-width="1.3"/>
+    <text x="52" y="642" font-weight="700" fill="#e6edf3">对象迁移</text>
+    <text x="52" y="660" font-size="11" fill="#9da7b3">类/继承 → 数据与依赖治理</text>
+    <text x="218" y="654" font-size="15" fill="#bc8cff">→</text>
+    <rect x="229" y="620" width="176" height="64" rx="8" fill="#251b3a" stroke="#bc8cff" stroke-width="1.3"/>
+    <text x="241" y="642" font-weight="700" fill="#e6edf3">类型进化</text>
+    <text x="241" y="660" font-size="11" fill="#9da7b3">错误提前到编译期</text>
+    <text x="407" y="654" font-size="15" fill="#bc8cff">→</text>
+    <rect x="418" y="620" width="176" height="64" rx="8" fill="#251b3a" stroke="#bc8cff" stroke-width="1.3"/>
+    <text x="430" y="642" font-weight="700" fill="#e6edf3">状态范式</text>
+    <text x="430" y="660" font-size="11" fill="#9da7b3">可变共享 → 单向数据流</text>
+    <text x="596" y="654" font-size="15" fill="#bc8cff">→</text>
+    <rect x="607" y="620" width="176" height="64" rx="8" fill="#251b3a" stroke="#bc8cff" stroke-width="1.3"/>
+    <text x="619" y="642" font-weight="700" fill="#e6edf3">执行方式</text>
+    <text x="619" y="660" font-size="11" fill="#9da7b3">手工→IDE→AST→AI 辅助</text>
+    <text x="785" y="654" font-size="15" fill="#bc8cff">→</text>
+    <rect x="796" y="620" width="176" height="64" rx="8" fill="#251b3a" stroke="#bc8cff" stroke-width="1.3"/>
+    <text x="808" y="642" font-weight="700" fill="#e6edf3">架构范式</text>
+    <text x="808" y="660" font-size="11" fill="#9da7b3">分层→六边形/DDD→模块化单体</text>
+    <text x="974" y="654" font-size="15" fill="#bc8cff">→</text>
+    <rect x="985" y="620" width="176" height="64" rx="8" fill="#251b3a" stroke="#bc8cff" stroke-width="1.3"/>
+    <text x="997" y="642" font-weight="700" fill="#e6edf3">跨平台</text>
+    <text x="997" y="660" font-size="11" fill="#9da7b3">共享逻辑层 + 平台层分离</text>
+  </g>
+
+  <text x="40" y="732" font-size="16" font-weight="700" fill="#e6edf3">⑤ 专家成长路径（第十七部分）</text>
+  <g font-size="12">
+    <rect x="40" y="746" width="260" height="80" rx="8" fill="#0e2a30" stroke="#39c5cf" stroke-width="1.3"/>
+    <text x="58" y="770" font-weight="700" fill="#e6edf3">执行者</text>
+    <text x="58" y="790" font-size="11" fill="#9da7b3">手法肌肉记忆 · 每周一张</text>
+    <text x="58" y="806" font-size="11" fill="#9da7b3">输入/状态/决策/副作用图</text>
+    <text x="306" y="788" font-size="15" fill="#39c5cf">→</text>
+    <rect x="330" y="746" width="260" height="80" rx="8" fill="#0e2a30" stroke="#39c5cf" stroke-width="1.3"/>
+    <text x="348" y="770" font-weight="700" fill="#e6edf3">判断者</text>
+    <text x="348" y="790" font-size="11" fill="#9da7b3">四问 · 边界决策</text>
+    <text x="348" y="806" font-size="11" fill="#9da7b3">用 Connascence 语言写评审</text>
+    <text x="596" y="788" font-size="15" fill="#39c5cf">→</text>
+    <rect x="620" y="746" width="260" height="80" rx="8" fill="#0e2a30" stroke="#39c5cf" stroke-width="1.3"/>
+    <text x="638" y="770" font-weight="700" fill="#e6edf3">系统设计者</text>
+    <text x="638" y="790" font-size="11" fill="#9da7b3">模块依赖图 · 大规模迁移</text>
+    <text x="638" y="806" font-size="11" fill="#9da7b3">度量门禁 · 自动化重构</text>
+    <text x="886" y="788" font-size="15" fill="#39c5cf">→</text>
+    <rect x="910" y="746" width="260" height="80" rx="8" fill="#0e2a30" stroke="#39c5cf" stroke-width="1.3"/>
+    <text x="928" y="770" font-weight="700" fill="#e6edf3">组织影响者</text>
+    <text x="928" y="790" font-size="11" fill="#9da7b3">评审文化 · 特性测试推广</text>
+    <text x="928" y="806" font-size="11" fill="#9da7b3">主导绞杀者式迁移</text>
+  </g>
+
+  <rect x="0" y="846" width="1200" height="34" fill="#161b22"/>
+  <line x1="0" y1="846" x2="1200" y2="846" stroke="#30363d" stroke-width="1"/>
+  <text x="600" y="868" text-anchor="middle" font-size="13" fill="#8b949e">AI 时代：判断力是稀缺品 —— AI 批量执行，人类定边界、建保护网、验证据</text>
+</svg>
+</div>
+</body>
+</html>
